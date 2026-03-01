@@ -1,0 +1,39 @@
+{
+  "project": "multi-agent-dev",
+  "mode": "agent-drives-cli",
+  "orchestrator": {
+    "name": "yueyue-main",
+    "responsibility": [
+      "task_decomposition",
+      "prompt_optimization",
+      "cli_dispatch",
+      "progress_reporting",
+      "quality_gates"
+    ]
+  },
+  "roles": [
+    {
+      "name": "architect-agent",
+      "agentId": "codex",
+      "model": "codex",
+      "cli": "codex",
+      "responsibility": "optimize architecture prompts and call codex CLI for solution generation/review"
+    },
+    {
+      "name": "backend-agent",
+      "agentId": "codex",
+      "model": "codex",
+      "cli": "codex",
+      "responsibility": "optimize backend prompts and call codex CLI for implementation/testing"
+    },
+    {
+      "name": "frontend-agent",
+      "agentId": "gemini",
+      "model": "gemini",
+      "cli": "opencode",
+      "requiredSkill": "frontend-design",
+      "responsibility": "optimize frontend prompts (with frontend-design) and call opencode CLI for UI generation"
+    }
+  ],
+  "executionRule": "agents focus on prompt/skill optimization; actual coding execution is done by CLI models"
+}

@@ -1,0 +1,151 @@
+{
+  "project": "panel-v1",
+  "goal": "Build V1 panel A/B/C/D with agile flow",
+  "created": "2026-02-28T16:05:42.815269+00:00",
+  "updated": "2026-02-28T16:17:03.168644+00:00",
+  "status": "active",
+  "mode": "dag",
+  "workspace": "",
+  "stages": {
+    "backlog": {
+      "agent": "product-agent",
+      "status": "done",
+      "task": "Define user stories + acceptance",
+      "startedAt": "2026-02-28T16:07:44.346926+00:00",
+      "completedAt": "2026-02-28T16:07:44.438017+00:00",
+      "output": "content/agent-orchestration/outputs/backlog-user-stories-v1.md",
+      "logs": [
+        {
+          "time": "2026-02-28T16:07:44.346965+00:00",
+          "event": "status: pending → in-progress"
+        },
+        {
+          "time": "2026-02-28T16:07:44.438036+00:00",
+          "event": "status: in-progress → done"
+        }
+      ],
+      "dependsOn": []
+    },
+    "sprint-plan": {
+      "agent": "scrum-master-agent",
+      "status": "done",
+      "task": "Estimate and sprint plan",
+      "startedAt": "2026-02-28T16:07:44.483606+00:00",
+      "completedAt": "2026-02-28T16:07:44.580214+00:00",
+      "output": "content/agent-orchestration/outputs/sprint-plan-v1.md",
+      "logs": [
+        {
+          "time": "2026-02-28T16:07:44.483626+00:00",
+          "event": "status: pending → in-progress"
+        },
+        {
+          "time": "2026-02-28T16:07:44.580233+00:00",
+          "event": "status: in-progress → done"
+        }
+      ],
+      "dependsOn": [
+        "backlog"
+      ]
+    },
+    "arch-plan": {
+      "agent": "architect-agent",
+      "status": "done",
+      "task": "Architecture, contracts, review checklist",
+      "startedAt": "2026-02-28T16:07:57.714688+00:00",
+      "completedAt": "2026-02-28T16:07:57.805267+00:00",
+      "output": "content/agent-orchestration/outputs/architect-v1-plan.md",
+      "logs": [
+        {
+          "time": "2026-02-28T16:07:57.714707+00:00",
+          "event": "status: pending → in-progress"
+        },
+        {
+          "time": "2026-02-28T16:07:57.805285+00:00",
+          "event": "status: in-progress → done"
+        }
+      ],
+      "dependsOn": [
+        "sprint-plan"
+      ]
+    },
+    "backend-impl": {
+      "agent": "backend-agent",
+      "status": "done",
+      "task": "Backend implementation via codex CLI",
+      "startedAt": "2026-02-28T16:07:57.868731+00:00",
+      "completedAt": "2026-02-28T16:07:57.958275+00:00",
+      "output": "content/agent-orchestration/outputs/backend-v1-bootstrap.md",
+      "logs": [
+        {
+          "time": "2026-02-28T16:07:57.868752+00:00",
+          "event": "status: pending → in-progress"
+        },
+        {
+          "time": "2026-02-28T16:07:57.958294+00:00",
+          "event": "status: in-progress → done"
+        }
+      ],
+      "dependsOn": [
+        "arch-plan"
+      ]
+    },
+    "frontend-impl": {
+      "agent": "frontend-agent",
+      "status": "done",
+      "task": "Frontend implementation via opencode CLI + frontend-design",
+      "startedAt": "2026-02-28T16:17:03.076858+00:00",
+      "completedAt": "2026-02-28T16:17:03.168613+00:00",
+      "output": "content/agent-orchestration/outputs/frontend-v1-bootstrap.md",
+      "logs": [
+        {
+          "time": "2026-02-28T16:17:03.076876+00:00",
+          "event": "status: pending → in-progress"
+        },
+        {
+          "time": "2026-02-28T16:17:03.168633+00:00",
+          "event": "status: in-progress → done"
+        }
+      ],
+      "dependsOn": [
+        "arch-plan"
+      ]
+    },
+    "qa-test": {
+      "agent": "qa-agent",
+      "status": "pending",
+      "task": "Unit+functional+black-box verification",
+      "startedAt": null,
+      "completedAt": null,
+      "output": "",
+      "logs": [],
+      "dependsOn": [
+        "backend-impl",
+        "frontend-impl"
+      ]
+    },
+    "review-gate": {
+      "agent": "architect-agent",
+      "status": "pending",
+      "task": "Final architecture/code review gate",
+      "startedAt": null,
+      "completedAt": null,
+      "output": "",
+      "logs": [],
+      "dependsOn": [
+        "qa-test"
+      ]
+    },
+    "delivery": {
+      "agent": "orchestrator-agent",
+      "status": "pending",
+      "task": "Submit to user for approval + archive",
+      "startedAt": null,
+      "completedAt": null,
+      "output": "",
+      "logs": [],
+      "dependsOn": [
+        "review-gate"
+      ]
+    }
+  }
+}
