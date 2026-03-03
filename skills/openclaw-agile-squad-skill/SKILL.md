@@ -45,6 +45,7 @@ description: Run a traceable multi-agent agile workflow (Master/Architect/Backen
 - 子agent完成后必须回写凭证：`kanban/emit_credential.sh <project_dir> <trace_id> done|rejected`。
 - watcher 负责命中凭证并触发 reducer，形成闭环。
 - 细则见：`docs/subagent-main-loop.md`。
+- 建议新一轮迭代前执行：`kanban/reset_kanban.sh <project_dir>` 清理历史凭证与队列污染。
 
 ## 🚚 Dispatcher 脚本（兼容回退）
 - 启动：`scripts/start_dispatcher.sh <project_dir> [interval_sec] [wrapper_path]`

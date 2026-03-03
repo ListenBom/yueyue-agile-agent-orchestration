@@ -27,7 +27,7 @@ mkdir -p \
   "$PROJECT_DIR/kanban/sprints"
 
 # Ensure executable scripts inside project template
-chmod +x "$PROJECT_DIR/kanban/master_action.sh" "$PROJECT_DIR/kanban/dispatcher.sh" "$PROJECT_DIR/kanban/notify.sh" "$PROJECT_DIR/kanban/notify_bridge.py" "$PROJECT_DIR/kanban/notify_transport.sh" "$PROJECT_DIR/kanban/notify_sender.py" 2>/dev/null || true
+chmod +x "$PROJECT_DIR/kanban/master_action.sh" "$PROJECT_DIR/kanban/dispatcher.sh" "$PROJECT_DIR/kanban/notify.sh" "$PROJECT_DIR/kanban/notify_bridge.py" "$PROJECT_DIR/kanban/notify_transport.sh" "$PROJECT_DIR/kanban/notify_sender.py" "$PROJECT_DIR/kanban/emit_credential.sh" "$PROJECT_DIR/kanban/pop_dispatch.py" 2>/dev/null || true
 
 # Init notify sender config (default disabled unless target provided)
 NOTIFY_CHANNEL="${NOTIFY_CHANNEL:-telegram}"
@@ -46,6 +46,9 @@ cat > "$PROJECT_DIR/kanban/notify_sender.json" <<JSON
   "target": "$NOTIFY_TARGET"
 }
 JSON
+
+# ensure core queues/log files exist for subagent loop
+touch "$PROJECT_DIR/kanban/dispatch_queue.jsonl" "$PROJECT_DIR/kanban/broadcasts.jsonl" "$PROJECT_DIR/kanban/notify_queue.jsonl" "$PROJECT_DIR/kanban/master_decisions.jsonl"
 
 # Auto start watcher + notify chain as part of init flow.
 # Dispatcher is optional now:

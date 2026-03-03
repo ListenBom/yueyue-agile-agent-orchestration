@@ -7,3 +7,8 @@
    - sessions_spawn 派发子agent
    - `kanban/emit_credential.sh <project_dir> <trace_id> done|rejected`
 4. watcher/reducer 自动推进到下一个任务
+
+
+## Ops
+- 清档重跑：`kanban/reset_kanban.sh <project_dir>`
+- 推送启用：初始化前设置 `NOTIFY_TARGET=telegram:<chat_id>`
