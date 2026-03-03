@@ -124,6 +124,15 @@ elif level == 'rejected':
                 level='warn'
             )
 
+# refresh global sprint status
+statuses = [str(t.get('status','')).upper() for t in tasks]
+if statuses and all(s == 'DONE' for s in statuses):
+    sprint['global_status'] = 'DONE'
+elif any(s == 'REJECTED_BLOCK' for s in statuses):
+    sprint['global_status'] = 'BLOCKED'
+else:
+    sprint['global_status'] = 'IN_PROGRESS'
+
 with open(sprint_path,'w',encoding='utf-8') as f: json.dump(sprint,f,ensure_ascii=False,indent=2)
 with open(retry_path,'w',encoding='utf-8') as f: json.dump(retry,f,ensure_ascii=False,indent=2)
 PY

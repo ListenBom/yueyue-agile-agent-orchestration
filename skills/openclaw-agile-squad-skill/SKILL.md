@@ -41,11 +41,10 @@ description: Run a traceable multi-agent agile workflow (Master/Architect/Backen
 
 ## 🤖 子agent执行层（默认）
 - 主控读取 `kanban/dispatch_queue.jsonl` 后，必须用 `sessions_spawn(runtime="subagent", mode="run")` 派发角色任务。
-- 可用 `kanban/pop_dispatch.py <project_dir>` 原子弹出队首任务。
-- 子agent完成后必须回写凭证：`kanban/emit_credential.sh <project_dir> <trace_id> done|rejected`。
+- 可用 `kanban/subagent_orchestrate_once.py <project_dir>` 原子出队并生成待派发请求。
+- 子agent完成后必须回写凭证：`python3 kanban/subagent_finalize.py <project_dir> <trace_id> done|rejected [detail]`。
 - watcher 负责命中凭证并触发 reducer，形成闭环。
 - 细则见：`docs/subagent-main-loop.md`。
-- 建议新一轮迭代前执行：`kanban/reset_kanban.sh <project_dir>` 清理历史凭证与队列污染。
 
 ## 🚚 Dispatcher 脚本（兼容回退）
 - 启动：`scripts/start_dispatcher.sh <project_dir> [interval_sec] [wrapper_path]`
