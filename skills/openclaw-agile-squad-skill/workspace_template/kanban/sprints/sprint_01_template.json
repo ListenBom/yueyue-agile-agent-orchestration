@@ -1,0 +1,18 @@
+{
+  "sprint_name": "初始化迭代",
+  "global_status": "IN_PROGRESS",
+  "tasks": [
+    {
+      "trace_id": "req-01-arch", "role": "architect", "target_doc": "docs/domains/init/api_spec.md",
+      "status": "TODO", "dependencies": []
+    },
+    {
+      "trace_id": "req-01-backend", "role": "backend", "target_doc": "docs/domains/init/api_spec.md",
+      "status": "BLOCKED", "dependencies": ["req-01-arch"]
+    },
+    {
+      "trace_id": "req-01-qa", "role": "qa", "target_doc": "",
+      "status": "BLOCKED", "dependencies": ["req-01-backend"]
+    }
+  ]
+}

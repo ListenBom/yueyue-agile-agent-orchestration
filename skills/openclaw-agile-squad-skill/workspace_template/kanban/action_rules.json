@@ -1,0 +1,6 @@
+{
+  "max_retry": 1,
+  "on_rejected": "retry_then_escalate",
+  "on_done": "unlock_dependents_and_enqueue",
+  "on_escalate": "notify_and_wait"
+}

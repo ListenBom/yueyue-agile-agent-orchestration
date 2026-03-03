@@ -1,0 +1,17 @@
+{
+  "name": "opencode_wrapper",
+  "description": "调用底层 oh-my-opencode 引擎。必须严格传入 trace_id 和 project_dir 以保证沙箱隔离。",
+  "entrypoint": "python3 opencode_wrapper.py",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "trace_id": { "type": "string" },
+      "project_dir": { "type": "string", "description": "当前项目的独立目录名，例如 pilot-health-api" },
+      "role": { "type": "string" },
+      "action": { "type": "string", "enum": ["ultrawork", "ulw-loop", "start-work", "init-deep", "default"] },
+      "instruction": { "type": "string" },
+      "target_doc": { "type": "string", "description": "按需加载的局部上下文文档路径。无则留空。" }
+    },
+    "required": ["trace_id", "project_dir", "role", "action", "instruction"]
+  }
+}
