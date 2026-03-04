@@ -46,6 +46,22 @@ description: Run a traceable multi-agent agile workflow (Master/Architect/Backen
 - watcher 负责命中凭证并触发 reducer，形成闭环。
 - 细则见：`docs/subagent-main-loop.md`。
 
+### 🚫 主Agent越权禁令（强制）
+1. 主Agent不得直接代做角色任务（Architect/Backend/Frontend/QA），包括但不限于：直接实现业务文件、直接写测试结论、直接伪造完成状态。
+2. 主Agent唯一职责：调度、状态机推进、风险判断、对外汇报。
+3. 角色产出必须来自子agent真实执行，并通过凭证（`kanban/states/*.done|*.rejected`）驱动状态迁移。
+
+### 🧭 子Agent异常回传后的主控决策规则（强制）
+当收到子agent失败、阻塞、质量不达标等反馈时，主Agent必须先做分级决策，再执行：
+- **S1（可静默修复）**：低风险、可逆、无需求变更、无对外承诺影响（如格式修正、命令补跑、路径修正）。主Agent可静默处理并记录事件。
+- **S2（需用户确认）**：涉及需求变更、架构方向变化、时间/成本显著变化、数据/安全风险、外部发布影响。主Agent必须先报告用户，等待决策。
+- **S3（立即上报）**：不可逆风险、潜在数据破坏、权限/安全边界触发。主Agent必须立即上报并暂停自动推进。
+- 所有决策都要写入 `kanban/master_decisions.jsonl`，保证可追踪审计。
+
+### 🔔 通知行为说明（当前默认）
+- 若未配置 `NOTIFY_TARGET`，系统只写本地广播与通知队列（`broadcasts.jsonl` / `notify_queue.jsonl`），不外发到 Telegram/其他渠道。
+- 这属于显式降级行为，不影响状态机运行。需要外发时再配置 `NOTIFY_TARGET`。
+
 ## 🚚 Dispatcher 脚本（兼容回退）
 - 启动：`scripts/start_dispatcher.sh <project_dir> [interval_sec] [wrapper_path]`
 - 停止：`scripts/stop_dispatcher.sh <project_dir>`
